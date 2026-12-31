@@ -89,25 +89,6 @@
     white-space: nowrap;
     letter-spacing: 0.02em;
   }
-  .day-ck {
-    position: absolute;
-    top: 3px;
-    right: 4px;
-    width: 10px;
-    height: 10px;
-    color: #9CA3AF;
-    display: none;
-    line-height: 0;
-  }
-  .day-ck svg { width: 10px; height: 10px; display: block; }
-  /* 완료한 DAY — 회색 + ✓ */
-  .day-btn.past {
-    background: #F3F4F6;
-    border-color: #E5E7EB;
-  }
-  .day-btn.past .day-lbl,
-  .day-btn.past .day-date { color: #9CA3AF; font-weight: 700; }
-  .day-btn.past .day-ck { display: block; }
   /* 선택한 DAY — 하늘색 테두리 강조 */
   .day-btn.active {
     background: #FFFFFF;
@@ -425,46 +406,6 @@
   }
   .say-seg.playing { background: var(--accent-ring); }
 
-  /* ===== 오늘 학습 완료 버튼 ===== */
-  .finish { margin-top: 16px; }
-  .done-btn {
-    width: 100%;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--card);
-    color: var(--text);
-    font: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-  }
-  .done-ic {
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    border: 1.6px solid #C8CDD4;
-    display: grid;
-    place-items: center;
-    color: transparent;
-  }
-  .done-ic svg { width: 10px; height: 10px; display: block; }
-  .done-btn[aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-  }
-  .done-btn[aria-pressed="true"] .done-ic {
-    border-color: rgba(255, 255, 255, 0.85);
-    color: #FFFFFF;
-  }
-
   /* ===== 아이콘 ===== */
   .ic {
     width: 1em;
@@ -480,7 +421,7 @@
   .ico-accent { color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) {
-    .line, .say-seg, .done-btn { transition: none; }
+    .line, .say-seg { transition: none; }
     .ko-summary::after, .words-summary::after { transition: none; }
   }
 
@@ -491,7 +432,7 @@
   <header>
     <div class="title-row">
       <h1>ENGLISH STORYBOOK</h1>
-      <span class="badge" id="badge">0 / 10 DAYS</span>
+      <span class="badge" id="badge">10 DAYS</span>
     </div>
     <div class="sub">끄라비에서 보내는 10일, 바다 곁에서 쓰는 영어</div>
   </header>
@@ -777,17 +718,11 @@ const STORIES = [
   var saved = loadState();
 
   function loadState() {
-    var out = { done: {}, day: 1, loopAll: false, loopOne: false };
+    var out = { day: 1, loopAll: false, loopOne: false };
     try {
       var raw = localStorage.getItem(KEY);
       var s = raw ? JSON.parse(raw) : null;
       if (s && typeof s === 'object') {
-        if (s.done && typeof s.done === 'object') {
-          Object.keys(s.done).forEach(function (k) {
-            var n = parseInt(k, 10);
-            if (n >= 1 && n <= TOTAL && s.done[k]) out.done[n] = true;
-          });
-        }
         var d = parseInt(s.day, 10);
         if (d >= 1 && d <= TOTAL) out.day = d;
         out.loopAll = !!s.loopAll;
@@ -800,7 +735,6 @@ const STORIES = [
   function saveState() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        done: saved.done,
         day: saved.day,
         loopAll: saved.loopAll,
         loopOne: saved.loopOne
@@ -809,13 +743,10 @@ const STORIES = [
   }
 
   /* ---------- DOM ---------- */
-  var badge = document.getElementById('badge');
   var dayBar = document.getElementById('dayBar');
   var cards = document.getElementById('cards');
 
   var ICON = {
-    chipCheck: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>',
-    check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 8.4l2.9 2.9 6-6.4"/></svg>',
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" stroke-width="1.7"/><path d="M3.5 12h17" stroke-width="1.7"/><path d="M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6s-1.2 6.2-3.5 8.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4z" stroke-width="1.7"/></svg>',
     bookmark: '<svg class="ic ico-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 4.4h10.8v15.2L12 15.7l-5.4 3.9z"/></svg>'
   };
@@ -882,9 +813,6 @@ const STORIES = [
     chip.setAttribute('data-day', d.day);
     chip.setAttribute('aria-label', 'DAY ' + d.day + ', ' + d.title);
     chip.setAttribute('title', d.title);
-    var ck = h('span', 'day-ck');
-    ck.innerHTML = ICON.chipCheck;
-    chip.appendChild(ck);
     chip.appendChild(h('span', 'day-lbl', 'DAY ' + d.day));
     chip.appendChild(h('span', 'day-date', d.tag));
     dayBar.appendChild(chip);
@@ -965,46 +893,8 @@ const STORIES = [
     wd.appendChild(plist);
     art.appendChild(wd);
 
-    var fin = h('div', 'finish');
-    var db = h('button', 'done-btn');
-    db.type = 'button';
-    db.setAttribute('data-day', d.day);
-    db.setAttribute('aria-pressed', 'false');
-    var di = h('span', 'done-ic');
-    di.innerHTML = ICON.check;
-    db.appendChild(di);
-    db.appendChild(h('span', 'done-lbl', '오늘 학습 완료'));
-    fin.appendChild(db);
-    art.appendChild(fin);
-
     cards.appendChild(art);
   });
-
-  /* ---------- 완료 / 배지 ---------- */
-  function countDone() {
-    var n = 0;
-    for (var k in saved.done) { if (saved.done[k]) n++; }
-    return n;
-  }
-  function syncDone() {
-    badge.textContent = countDone() + ' / ' + TOTAL + ' DAYS';
-    var chips = dayBar.querySelectorAll('.day-btn');
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].classList.toggle('past', !!saved.done[+chips[i].getAttribute('data-day')]);
-    }
-    var btns = cards.querySelectorAll('.done-btn');
-    for (var j = 0; j < btns.length; j++) {
-      var on = !!saved.done[+btns[j].getAttribute('data-day')];
-      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
-      btns[j].querySelector('.done-lbl').textContent = on ? '학습 완료' : '오늘 학습 완료';
-    }
-  }
-  function toggleDone(day) {
-    if (saved.done[day]) delete saved.done[day];
-    else saved.done[day] = true;
-    syncDone();
-    saveState();
-  }
 
   /* ---------- DAY 전환 (페이지가 튀지 않게) ---------- */
   var currentDay = 0;
@@ -1590,9 +1480,6 @@ const STORIES = [
       return;
     }
 
-    var doneBtn = t.closest('.done-btn');
-    if (doneBtn) { toggleDone(+doneBtn.getAttribute('data-day')); return; }
-
     /* 화자 이름이 먼저 — 그 줄 전체 읽기 */
     var spk = t.closest('.speaker');
     if (spk) {
@@ -1613,7 +1500,6 @@ const STORIES = [
   }, false);
 
   /* ---------- 시작 ---------- */
-  syncDone();
   syncUI();
   selectDay(hashDay() || saved.day, { initial: true, force: true });
   centerChip(currentDay, false);
