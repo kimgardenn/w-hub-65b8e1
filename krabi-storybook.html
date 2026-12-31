@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Krabi Storybook">
+<title>Krabi English Storybook · 10 Days</title>
+<style>
+
+  :root { --font-size: 16px; }
+  :root { --accent:#8BA8EE;--accent-deep:#5372D1;--accent-soft:#F3F4F6;--accent-ring:rgba(139,168,238,0.22);--accent-ink:#5372D1;--speaker:#5372D1;--speaker-soft:rgba(139,168,238,0.10);--hl-text:#23282F;--point-soft:rgba(139,168,238,0.12);--point-line:rgba(139,168,238,0.30);--scene:#5C6470;--bg:#F4F5F7;--card:#FFFFFF;--text:#23282F;--muted:#6E7681;--border:#E4E6EA;--box-blue:#F3F4F6;--bar-bg:#F3F4F6;--btn-bg:#FFFFFF;--narration-bg:#EAECEF;--narration-text:#4B5563;color-scheme:light; }
+  * { box-sizing: border-box; }
+  html, body { touch-action: pan-y; overscroll-behavior-y: contain; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px 16px 60px;
+  }
+
+  /* ===== 헤더 ===== */
+  header { margin-bottom: 14px; }
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  h1 { font-size: clamp(18px, 4.8vw, 21px); margin: 0; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap; }
+  .badge {
+    background: #EEF3FD;
+    border: 1px solid #C8D6FA;
+    color: var(--accent-deep);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* ===== DAY 칩 바 ===== */
+  .day-grid {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 0 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .day-grid::-webkit-scrollbar { display: none; }
+  .day-btn {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 64px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 9px 7px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .day-lbl { line-height: 1.15; white-space: nowrap; }
+  .day-date {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.1;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .day-ck {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 10px;
+    height: 10px;
+    color: #9CA3AF;
+    display: none;
+    line-height: 0;
+  }
+  .day-ck svg { width: 10px; height: 10px; display: block; }
+  /* 완료한 DAY — 회색 + ✓ */
+  .day-btn.past {
+    background: #F3F4F6;
+    border-color: #E5E7EB;
+  }
+  .day-btn.past .day-lbl,
+  .day-btn.past .day-date { color: #9CA3AF; font-weight: 700; }
+  .day-btn.past .day-ck { display: block; }
+  /* 선택한 DAY — 하늘색 테두리 강조 */
+  .day-btn.active {
+    background: #FFFFFF;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1.5px rgba(139, 168, 238, 0.32), 0 5px 14px rgba(17, 24, 39, 0.05);
+  }
+  .day-btn.active .day-lbl { color: #5372D1; }
+
+  /* ===== 카드 ===== */
+  .cards-wrap .card { display: none; }
+  .cards-wrap .card.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid #ECEEF1;
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.075);
+  }
+  .card-head {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .card-ch { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent-ink, var(--accent)); margin-bottom: 2px; }
+  .card-title { font-size: 17px; font-weight: 700; margin: 0; }
+  .card-sub { font-size: 13px; color: var(--muted); margin: 5px 0 0; line-height: 1.5; }
+
+  .story-text { font-size: var(--font-size); word-break: keep-all; }
+
+  /* ===== 사운드 리모컨 — 박스 없이 얇은 1줄 투명 툴바 ===== */
+  .player-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 0 10px;
+    margin: 0 0 16px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+  .p-sep {
+    display: inline-block;
+    width: 1px;
+    height: 14px;
+    background: var(--border);
+    margin: 0 8px;
+    flex: 0 0 auto;
+  }
+  .pbtn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pbtn svg { display: block; }
+  .ico-play, .ico-pause { display: inline-flex; align-items: center; justify-content: center; }
+  .ico-pause { display: none; }
+  [data-icon="pause"] .ico-play { display: none; }
+  [data-icon="pause"] .ico-pause { display: inline-flex; }
+  .pbtn.icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--muted);
+  }
+  .pbtn.icon svg { width: 15px; height: 15px; }
+  .pbtn.icon.primary-ico { color: var(--muted); }
+  .pbtn.icon.on {
+    background: var(--point-soft);
+    color: var(--speaker);
+  }
+
+  /* ===== 대화 줄 — 말풍선 없이 왼쪽 정렬, 쫀쫀한 행 레이아웃 ===== */
+  .chat-section + .chat-section { margin-top: 15px; }
+  .line {
+    padding: 1px 9px;
+    margin: 0 -9px 4px;
+    border-radius: 8px;
+    color: var(--text);
+    line-height: 1.65;
+    word-break: keep-all;
+    transition: background 0.15s ease;
+  }
+  .line:last-child { margin-bottom: 0; }
+  .line.narration {
+    color: var(--narration-text);
+    font-size: 0.95em;
+  }
+  /* 화자 이름을 탭해 그 줄 전체를 읽을 때 — 줄 전체 그레이 배경 */
+  .line.active { background: var(--accent-soft); }
+
+  /* 화자 이름 열 폭(--spk-w)을 고정해 줄바꿈된 대화문이 늘 같은 세로선에서 시작한다.
+     열 폭은 페이지 로드 뒤 JS가 가장 긴 화자 이름에 맞춰 잰다. */
+  [data-scope="day"] { --spk-w: 76px; --ko-w: 62px; }
+  .line.spk {
+    padding-left: calc(9px + var(--spk-w));
+    text-indent: calc(0px - var(--spk-w));
+  }
+  .line.cont { padding-left: calc(9px + var(--spk-w)); }
+  .line.spk > .speaker {
+    display: inline-block;
+    min-width: var(--spk-w);
+    width: auto;
+    padding-right: 10px;
+    box-sizing: border-box;
+    text-indent: 0;
+  }
+  .speaker { color: var(--speaker); font-weight: 700; }
+
+  /* 핵심 표현 — 본문 위에 연한 하늘색 형광펜 강조 */
+  .hl {
+    font-weight: 700;
+    color: inherit;
+    background: var(--accent-ring);
+    border-radius: 4px;
+    padding: 0 2px;
+    margin: 0 -2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* ===== 장면 머리글 ===== */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 5px;
+  }
+  .sec-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    color: var(--scene);
+  }
+
+  /* ===== 한국어 해석 토글 ===== */
+  .ko-details {
+    margin: 16px 0 0;
+    background: var(--box-blue);
+    border-radius: 12px;
+    padding: 0 12px;
+  }
+  .ko-summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ko-summary::-webkit-details-marker { display: none; }
+  .ko-summary svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .ko-summary::after {
+    content: "";
+    margin-left: auto;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+    transition: transform 0.2s ease;
+    opacity: 0.7;
+  }
+  .ko-details[open] .ko-summary::after {
+    transform: rotate(-135deg) translate(-1px, -1px);
+  }
+  .ko-list { padding: 0 0 12px; }
+  .ko-line {
+    margin: 0 0 3px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--text);
+    word-break: keep-all;
+  }
+  .ko-line:last-child { margin-bottom: 0; }
+  .ko-line.spk {
+    padding-left: var(--ko-w);
+    text-indent: calc(0px - var(--ko-w));
+  }
+  .ko-line.cont { padding-left: var(--ko-w); }
+  .ko-line.spk > .ko-who {
+    display: inline-block;
+    min-width: var(--ko-w);
+    width: var(--ko-w);
+    padding-right: 8px;
+    box-sizing: border-box;
+    text-indent: 0;
+  }
+  .ko-who {
+    font-weight: 700;
+    color: var(--speaker);
+    font-size: 13px;
+  }
+
+  /* ===== 표현 토글 — 한국어 토글과 같은 헤어라인 쉐브론 ===== */
+  .words-details {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .words-summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .words-summary::-webkit-details-marker { display: none; }
+  .words-summary::after {
+    content: "";
+    margin-left: auto;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+    transition: transform 0.2s ease;
+    opacity: 0.55;
+  }
+  .words-details[open] .words-summary::after {
+    transform: rotate(-135deg) translate(-1px, -1px);
+  }
+  .phrase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .phrase-item {
+    background: var(--box-blue);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .phrase-en { font-weight: 600; color: var(--text); }
+  .phrase-ko { color: var(--muted); margin-top: 2px; line-height: 1.55; }
+
+  /* 핵심 표현 카드 — 뜻 아래 얇은 선 + 예문·뉘앙스 줄 */
+  .phrase-card { padding: 10px 12px 9px; }
+  .phrase-card .phrase-ko { color: #4B5563; }
+  .phrase-meta {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+  }
+  .pchip {
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .phrase-ex {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #4B5563;
+  }
+  .phrase-nu {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .phrase-nu-txt { flex: 1 1 auto; min-width: 0; }
+
+  /* ===== 문장/구간 탭 듣기 — 탭한 구간에만 연한 하늘색 ===== */
+  .say-seg {
+    cursor: pointer;
+    border-radius: 6px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: pan-y;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background 0.12s ease;
+  }
+  .say-seg.playing { background: var(--accent-ring); }
+
+  /* ===== 오늘 학습 완료 버튼 ===== */
+  .finish { margin-top: 16px; }
+  .done-btn {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  .done-ic {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 1.6px solid #C8CDD4;
+    display: grid;
+    place-items: center;
+    color: transparent;
+  }
+  .done-ic svg { width: 10px; height: 10px; display: block; }
+  .done-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .done-btn[aria-pressed="true"] .done-ic {
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #FFFFFF;
+  }
+
+  /* ===== 아이콘 ===== */
+  .ic {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: 0 0 auto;
+    vertical-align: -0.16em;
+  }
+  .ico-accent { color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line, .say-seg, .done-btn { transition: none; }
+    .ko-summary::after, .words-summary::after { transition: none; }
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-row">
+      <h1>ENGLISH STORYBOOK</h1>
+      <span class="badge" id="badge">0 / 10 DAYS</span>
+    </div>
+    <div class="sub">끄라비에서 보내는 10일, 바다 곁에서 쓰는 영어</div>
+  </header>
+
+  <nav class="day-grid" id="dayBar" aria-label="DAY 선택"></nav>
+
+  <div class="cards-wrap" id="cards"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   STORIES — 하루에 한 편씩 새 일화를 이어 붙이는 곳
+   아래 형식 그대로 배열 맨 끝에 추가하면 DAY가 하나 늘어나요.
+
+   {
+     day: 11,
+     tag: "AIRPORT",                       // 카드 위 작은 영문 주제 라벨
+     title: "A short English title",        // 영문 제목
+     subtitle: "우리말 한 줄 설명",           // 한국어 부제
+     scene: "Place · moment",               // 장면 라벨
+     lines: [                               // 대화문 8~10줄
+       { who: "Mia", en: "Hi, {{key phrase}} here?", ko: "안녕하세요, 핵심 표현 여기요?" }
+     ],
+     phrases: [                             // 핵심 표현 카드 3개
+       { en: "Key phrase?", ko: "뜻", ex: "Example sentence.", nu: "짧은 뉘앙스 설명" }
+     ]
+   }
+
+   · en 안의 {{ }} 안에 들어간 말은 본문에서 연한 하늘색 형광펜으로 강조돼요.
+   · 화자 이름을 탭하면 그 줄 전체를, 문장/구간을 탭하면 그 구간만 읽어요.
+   ══════════════════════════════════════════════════════════════ */
+
+const STORIES = [
+  {
+    day: 1,
+    tag: "ARRIVAL",
+    title: "Landing in Krabi — shuttle or taxi?",
+    subtitle: "끄라비 공항에 막 도착해 셔틀과 택시 사이에서 고민하는 순간",
+    scene: "Krabi Airport · arrivals hall",
+    lines: [
+      { who: "Staff", en: "Welcome to Krabi! Are you looking for a {{taxi}} or a {{shuttle bus}}?", ko: "끄라비에 오신 걸 환영해요! 택시나 셔틀버스를 찾으세요?" },
+      { who: "Mia", en: "I'm not sure yet. How much is the shuttle to Ao Nang?", ko: "아직 잘 모르겠어요. 아오낭까지 셔틀은 얼마예요?" },
+      { who: "Staff", en: "It's 150 baht per person. The taxi is 600 baht for the whole car.", ko: "1인 150바트예요. 택시는 차 한 대에 600바트고요." },
+      { who: "Mia", en: "Oh, that's a big difference. How long does the shuttle take?", ko: "오, 차이가 크네요. 셔틀은 얼마나 걸려요?" },
+      { who: "Staff", en: "About an hour. The taxi takes around forty minutes.", ko: "한 시간쯤 걸려요. 택시는 40분 정도고요." },
+      { who: "Mia", en: "Since I'm traveling alone, I'll take the shuttle. Where do I catch it?", ko: "혼자 여행 중이니까 셔틀을 탈게요. 어디서 타요?" },
+      { who: "Staff", en: "Right outside door 3. The van leaves when it's full.", ko: "3번 문 바로 밖이에요. 밴은 만차가 되면 출발해요." },
+      { who: "Mia", en: "Got it. Can I pay by card, or is it {{cash only}}?", ko: "알겠어요. 카드로 내도 되나요, 아니면 현금만 되나요?" },
+      { who: "Staff", en: "Cash only, but there's an ATM right over there.", ko: "현금만 되는데, 바로 저기 ATM이 있어요." },
+      { who: "Mia", en: "Thanks for your help. I'll go get some cash.", ko: "도와주셔서 고마워요. 현금 좀 찾으러 갈게요." }
+    ],
+    phrases: [
+      { en: "Are you looking for a taxi or a shuttle bus?", ko: "택시나 셔틀버스를 찾으세요?", ex: "Are you looking for a taxi or a shuttle bus? Both stop right outside.", nu: "공항·터미널에서 나오자마자 가장 먼저 듣는 말. A or B로 두 선택지를 붙여 물어요." },
+      { en: "How long does the shuttle take?", ko: "셔틀은 얼마나 걸려요?", ex: "How long does the boat take to Railay?", nu: "How long does ~ take?로 이동 시간을 묻는 기본 패턴. 교통편이 주어로 온다는 점을 기억하세요." },
+      { en: "Where do I catch it?", ko: "어디서 타요?", ex: "Where do I catch the bus to the old town?", nu: "버스·밴·보트처럼 타고 이동하는 것에는 catch를 써요. '어디서 잡아 타나'는 느낌이에요." }
+    ]
+  },
+  {
+    day: 2,
+    tag: "CHECK-IN",
+    title: "Checking in at an Ao Nang resort",
+    subtitle: "아오낭 리조트에 도착해 짐을 맡기고 방을 묻는 순간",
+    scene: "Ao Nang resort · front desk",
+    lines: [
+      { who: "Mia", en: "Hi, I have a reservation under the name Mia Park.", ko: "안녕하세요, 미아 박 이름으로 예약했어요." },
+      { who: "Receptionist", en: "Welcome! Let me check that for you. Could I see your passport, please?", ko: "환영합니다! 확인해 볼게요. 여권 좀 보여 주시겠어요?" },
+      { who: "Mia", en: "Here you go. I know check-in isn't until two. Could I {{leave my bags}} here for now?", ko: "여기요. 체크인이 2시인 건 아는데, 지금 짐 좀 맡길 수 있을까요?" },
+      { who: "Receptionist", en: "Of course. We'll keep them at the desk and bring them up when your room is ready.", ko: "그럼요. 데스크에 보관했다가 방이 준비되면 올려 드릴게요." },
+      { who: "Mia", en: "Perfect. Is the room {{facing the pool}} or the garden?", ko: "좋아요. 방은 수영장 쪽인가요, 가든 쪽인가요?" },
+      { who: "Receptionist", en: "You booked a garden view, but we can move you to a pool view for 300 baht a night.", ko: "가든 뷰로 예약하셨는데, 1박에 300바트면 풀 뷰로 옮겨 드릴 수 있어요." },
+      { who: "Mia", en: "That's okay, I'll stick with the garden room. Is there a {{shortcut}} to the beach?", ko: "괜찮아요, 가든 룸으로 할게요. 해변으로 가는 지름길이 있나요?" },
+      { who: "Receptionist", en: "Yes, walk past the pool and take the small path on the left. It's about five minutes.", ko: "네, 수영장을 지나 왼쪽 작은 길로 가시면 돼요. 5분쯤 걸려요." },
+      { who: "Mia", en: "Great. And could I ask about a {{late checkout}} for my last day?", ko: "좋네요. 그리고 마지막 날 레이트 체크아웃도 문의할 수 있을까요?" },
+      { who: "Receptionist", en: "Sure, just let us know a day before. Here's your key card — room 204.", ko: "네, 하루 전에만 말씀해 주세요. 키 카드 여기요, 204호입니다." }
+    ],
+    phrases: [
+      { en: "I have a reservation under the name Mia Park.", ko: "미아 박 이름으로 예약했어요.", ex: "Hi, I have a reservation under the name Kim.", nu: "예약 확인할 때는 under the name ~. 호텔·식당 어디서나 통하는 첫 문장이에요." },
+      { en: "Could I leave my bags here for now?", ko: "지금 짐 좀 맡길 수 있을까요?", ex: "We're early — could we leave our bags here for now?", nu: "체크인 전이나 체크아웃 후에 짐을 맡길 때 쓰는 부탁. drop off my bags로도 자주 말해요." },
+      { en: "Is there a shortcut to the beach?", ko: "해변으로 가는 지름길이 있나요?", ex: "Is there a shortcut to the night market from here?", nu: "Is there a ~ to + 장소?로 길이나 시설을 묻는 기본 문형이에요." }
+    ]
+  },
+  {
+    day: 3,
+    tag: "LONG-TAIL BOAT",
+    title: "Tickets to Railay Beach",
+    subtitle: "아오낭 해변에서 롱테일 보트 표를 사서 라일레이 비치를 묻는 순간",
+    scene: "Ao Nang Beach · boat stand",
+    lines: [
+      { who: "Mia", en: "Excuse me, is this where I buy tickets to Railay Beach?", ko: "저기요, 라일레이 비치 티켓은 여기서 사나요?" },
+      { who: "Boatman", en: "Yes, right here. A {{round trip}} is 200 baht.", ko: "네, 바로 여기요. 왕복 200바트예요." },
+      { who: "Mia", en: "Round trip means I can come back on any boat, right?", ko: "왕복이면 아무 배나 타고 돌아올 수 있는 거죠?" },
+      { who: "Boatman", en: "Yes, the last boat back is at six. Don't miss it.", ko: "네, 돌아오는 마지막 배는 6시예요. 놓치지 마세요." },
+      { who: "Mia", en: "Good to know. Do you also go to {{Phra Nang Cave Beach}}?", ko: "알아 둘게요. 프라낭 동굴 해변에도 가나요?" },
+      { who: "Boatman", en: "We drop people off there on the way sometimes — just ask the driver.", ko: "가끔 가는 길에 거기서 내려 주기도 해요. 선장님께 물어보세요." },
+      { who: "Mia", en: "Okay. And how long does the boat take to get there?", ko: "알겠어요. 거기까지 배로 얼마나 걸려요?" },
+      { who: "Boatman", en: "About fifteen minutes. The sea is a little {{choppy}} this morning, though.", ko: "15분쯤 걸려요. 다만 오늘 오전엔 바다가 좀 출렁여요." },
+      { who: "Mia", en: "That's fine. Can I get one round-trip ticket, please?", ko: "괜찮아요. 왕복 티켓 한 장 주세요." },
+      { who: "Boatman", en: "Sure. Keep this ticket — you'll need it for the way back.", ko: "여기요. 이 티켓은 꼭 챙기세요, 돌아올 때 필요해요." }
+    ],
+    phrases: [
+      { en: "Is this where I buy tickets to Railay Beach?", ko: "라일레이 비치 티켓은 여기서 사나요?", ex: "Excuse me, is this where I buy tickets to the islands?", nu: "Is this where I ~?는 내가 맞는 곳에 왔는지 확인하는 가장 편한 문장이에요." },
+      { en: "I'd like a round trip, please.", ko: "왕복으로 주세요.", ex: "Two round trips to Railay, please.", nu: "round trip은 왕복, one-way는 편도. 표를 살 때는 명사처럼 a round trip으로 써요." },
+      { en: "The sea is a little choppy.", ko: "바다가 좀 출렁여요.", ex: "It's a little choppy today, so sit in the middle of the boat.", nu: "배가 출렁일 때 쓰는 말이 choppy. 잔잔하면 calm이라고 해요." }
+    ]
+  },
+  {
+    day: 4,
+    tag: "BEACH CAFE",
+    title: "An iced coffee, not too sweet",
+    subtitle: "해변 카페에서 아이스커피를 덜 달게 주문하는 순간",
+    scene: "Beach cafe · Ao Nang",
+    lines: [
+      { who: "Barista", en: "Hi there! What can I get for you today?", ko: "안녕하세요! 오늘 뭐 드릴까요?" },
+      { who: "Mia", en: "Hi! Can I get an {{iced Americano}}, please?", ko: "안녕하세요! 아이스 아메리카노 한 잔 주세요." },
+      { who: "Barista", en: "Sure. Would you like it sweet? Our iced coffee comes with syrup.", ko: "네. 달게 드릴까요? 저희 아이스커피는 시럽이 들어가요." },
+      { who: "Mia", en: "Oh, then {{not too sweet}}, please. Just a little syrup.", ko: "아, 그럼 너무 달지 않게 해 주세요. 시럽은 조금만요." },
+      { who: "Barista", en: "Got it — half a pump. Anything else?", ko: "알겠어요, 반 펌프만 넣을게요. 더 필요하신 건 없으세요?" },
+      { who: "Mia", en: "What's that pastry in the window? It looks really good.", ko: "창가에 있는 저 페이스트리가 뭐예요? 진짜 맛있어 보여요." },
+      { who: "Barista", en: "That's banana bread. It's {{baked fresh}} every morning.", ko: "바나나 브레드예요. 매일 아침 갓 구워요." },
+      { who: "Mia", en: "I'll take one slice. And can I {{get it to go}}?", ko: "한 조각 주세요. 그리고 포장해 갈 수 있나요?" },
+      { who: "Barista", en: "Sure. Just so you know, we only take cash here.", ko: "네. 미리 말씀드리면 저희는 현금만 받아요." },
+      { who: "Mia", en: "No problem. How much is it all together?", ko: "괜찮아요. 다 해서 얼마예요?" }
+    ],
+    phrases: [
+      { en: "Can I get an iced Americano?", ko: "아이스 아메리카노 한 잔 주세요.", ex: "Can I get a large iced latte with oat milk?", nu: "카페·식당에서 가장 무난한 주문 패턴. I want보다 Can I get ~이 훨씬 부드러워요." },
+      { en: "Not too sweet, please.", ko: "너무 달지 않게 해 주세요.", ex: "Not too sweet, please — just a little syrup.", nu: "태국 카페에선 단맛 조절이 필수! not too + 형용사로 '너무 ~하진 않게'를 말해요." },
+      { en: "Can I get it to go?", ko: "포장해 갈 수 있나요?", ex: "Could I get this to go, please?", nu: "to go는 포장. 영국에서는 takeaway라고 해요. 해변 카페에선 to go를 다 알아들어요." }
+    ]
+  },
+  {
+    day: 5,
+    tag: "SNORKELING TOUR",
+    title: "Booking a tour & checking the gear",
+    subtitle: "스노클링 투어를 예약하고 구명조끼와 멀미약을 확인하는 순간",
+    scene: "Tour counter · Ao Nang Beach",
+    lines: [
+      { who: "Mia", en: "Hi, I'd like to book a {{snorkeling tour}} for tomorrow.", ko: "안녕하세요, 내일 스노클링 투어를 예약하고 싶어요." },
+      { who: "Staff", en: "Sure! We have a four-island tour and a Hong Islands tour. Which one are you thinking of?", ko: "네! 포 아일랜드 투어와 홍 아일랜드 투어가 있어요. 어느 쪽 생각 중이세요?" },
+      { who: "Mia", en: "I heard the four-island tour is great for snorkeling. How much is it?", ko: "포 아일랜드 투어가 스노클링하기 좋다고 들었어요. 얼마예요?" },
+      { who: "Staff", en: "It's 1,200 baht, including lunch and the entrance fee.", ko: "1,200바트이고, 점심과 입장료가 포함돼요." },
+      { who: "Mia", en: "That sounds fair. Is a {{life jacket}} included too?", ko: "괜찮네요. 구명조끼도 포함인가요?" },
+      { who: "Staff", en: "Yes, we have all sizes on the boat. Can you swim?", ko: "네, 배에 모든 사이즈가 있어요. 수영할 줄 아세요?" },
+      { who: "Mia", en: "I can swim a little. I also get {{seasick}} easily — should I take something before the trip?", ko: "조금 할 줄 알아요. 그리고 배멀미를 잘 하는데, 출발 전에 뭐 먹어야 할까요?" },
+      { who: "Staff", en: "Yes, take motion sickness pills about thirty minutes before you get on the boat.", ko: "네, 배 타기 30분 전쯤 멀미약을 드세요." },
+      { who: "Mia", en: "Good tip. And do I need to bring my own snorkel mask?", ko: "좋은 팁이네요. 스노클 마스크는 직접 챙겨야 하나요?" },
+      { who: "Staff", en: "We provide the mask and snorkel, but it's a good idea to bring a towel.", ko: "마스크와 스노클은 제공해요. 다만 수건은 챙기시는 게 좋아요." }
+    ],
+    phrases: [
+      { en: "I'd like to book a snorkeling tour for tomorrow.", ko: "내일 스노클링 투어를 예약하고 싶어요.", ex: "I'd like to book a cooking class for Friday.", nu: "I'd like to book ~ for + 날짜. 예약할 때 가장 정중하고 깔끔한 문장이에요." },
+      { en: "I get seasick easily.", ko: "배멀미를 잘 해요.", ex: "I get seasick easily, so I'll take a pill before the boat.", nu: "get seasick은 배멀미하다. 자동차는 carsick, 비행기는 airsick이에요." },
+      { en: "Is a life jacket included?", ko: "구명조끼도 포함인가요?", ex: "Is lunch included in the price?", nu: "가격에 뭐가 들어 있는지 물을 때는 Is ~ included? 하나면 끝나요." }
+    ]
+  },
+  {
+    day: 6,
+    tag: "NIGHT MARKET",
+    title: "Street food & card or cash",
+    subtitle: "끄라비 타운 야시장에서 길거리 음식을 주문하고 결제를 묻는 순간",
+    scene: "Night market · Krabi Town",
+    lines: [
+      { who: "Mia", en: "Wow, everything smells amazing. What do you recommend?", ko: "와, 냄새가 다 진짜 좋네요. 뭐가 맛있어요?" },
+      { who: "Vendor", en: "Try the {{pad see ew}} — it's my best seller.", ko: "팟시이우 한번 드셔 보세요. 제일 잘 나가요." },
+      { who: "Mia", en: "Sounds good. One plate, please. Can I get it {{not too spicy}}?", ko: "좋네요. 한 접시 주세요. 너무 맵지 않게 해 주실 수 있나요?" },
+      { who: "Vendor", en: "Sure, mild. Do you want chicken or shrimp?", ko: "네, 덜 맵게요. 닭고기랑 새우 중에 뭘로 드릴까요?" },
+      { who: "Mia", en: "Chicken, please. Oh, and no peanuts — I'm allergic.", ko: "닭고기요. 아, 그리고 땅콩은 빼 주세요, 알레르기가 있어요." },
+      { who: "Vendor", en: "No problem, we'll leave them out. That's 80 baht.", ko: "괜찮아요, 빼 드릴게요. 80바트예요." },
+      { who: "Mia", en: "Can I {{pay by card}}, or is it cash only?", ko: "카드로 낼 수 있나요, 아니면 현금만 되나요?" },
+      { who: "Vendor", en: "Sorry, cash only at the stalls. There's an ATM right behind you.", ko: "죄송해요, 노점은 현금만 돼요. 바로 뒤에 ATM이 있어요." },
+      { who: "Mia", en: "Got it. Here's 100 baht — {{keep the change}}.", ko: "알겠어요. 여기 100바트요, 거스름돈은 가지세요." },
+      { who: "Vendor", en: "Thank you! Enjoy your food!", ko: "고마워요! 맛있게 드세요!" }
+    ],
+    phrases: [
+      { en: "What do you recommend?", ko: "뭐가 맛있어요?", ex: "It's my first time here — what do you recommend?", nu: "메뉴를 못 고를 때 가장 듣기 좋은 말. '추천'은 명사로 recommendation이에요." },
+      { en: "Can I pay by card?", ko: "카드로 낼 수 있나요?", ex: "Can I pay by card, or is it cash only?", nu: "pay by card / pay in cash. 노점에서는 cash only인 경우가 많아요." },
+      { en: "I'm allergic to peanuts.", ko: "땅콩 알레르기가 있어요.", ex: "No peanuts, please — I'm allergic to peanuts.", nu: "음식 알레르기는 꼭 말해야 하는 안전 문장. I'm allergic to + 재료로 붙여요." }
+    ]
+  },
+  {
+    day: 7,
+    tag: "THAI MASSAGE",
+    title: "Booking a massage & adjusting the pressure",
+    subtitle: "타이 마사지를 예약하고 강도를 조절해 달라고 말하는 순간",
+    scene: "Massage shop · Ao Nang",
+    lines: [
+      { who: "Mia", en: "Hi, do you have any openings for a {{Thai massage}} this afternoon?", ko: "안녕하세요, 오늘 오후에 타이 마사지 자리 있나요?" },
+      { who: "Therapist", en: "Yes, we can take you at three. Is an hour okay?", ko: "네, 3시에 가능해요. 한 시간 괜찮으세요?" },
+      { who: "Mia", en: "An hour is perfect. How much is it?", ko: "한 시간이면 딱 좋아요. 얼마예요?" },
+      { who: "Therapist", en: "It's 400 baht for one hour. Would you like a {{foot massage}} instead?", ko: "한 시간에 400바트예요. 발 마사지로 하실래요?" },
+      { who: "Mia", en: "No, Thai massage, please. I've been walking a lot, so my legs are sore.", ko: "아니요, 타이 마사지로 할게요. 많이 걸어서 다리가 아파요." },
+      { who: "Therapist", en: "I understand. Please change into these clothes and lie down here.", ko: "그러시군요. 이 옷으로 갈아입고 여기 누우세요." },
+      { who: "Mia", en: "By the way, could you go a little easier on my back?", ko: "그런데, 등은 조금 약하게 해 주실 수 있나요?" },
+      { who: "Therapist", en: "Of course. Tell me if the {{pressure}} is too strong, okay?", ko: "그럼요. 압이 너무 세면 바로 말씀해 주세요, 알겠죠?" },
+      { who: "Mia", en: "I will. A little harder on my shoulders, please — they're really tight.", ko: "네. 어깨는 조금 더 세게 해 주세요, 많이 뭉쳤어요." },
+      { who: "Therapist", en: "Okay, take a deep breath. Let me know if anything hurts.", ko: "네, 숨 크게 들이쉬세요. 아픈 데 있으면 말씀해 주세요." }
+    ],
+    phrases: [
+      { en: "Do you have any openings this afternoon?", ko: "오늘 오후에 자리 있나요?", ex: "Do you have any openings tomorrow morning?", nu: "마사지·미용실처럼 '예약 자리'를 물을 때는 any openings을 써요." },
+      { en: "Could you go a little easier on my back?", ko: "등은 조금 약하게 해 주실 수 있나요?", ex: "Could you go a little easier on my neck?", nu: "go easy on ~은 '~을 세게 하지 말아 달라'는 뜻. 강도를 낮춰 달라고 정중하게 말할 때 딱이에요." },
+      { en: "A little harder on my shoulders, please.", ko: "어깨는 조금 더 세게 해 주세요.", ex: "A little softer on my legs, please.", nu: "a little harder / softer로 강도를 조절해요. 너무 세면 too strong이라고 말해요." }
+    ]
+  },
+  {
+    day: 8,
+    tag: "SUNSET DINNER",
+    title: "A table by the window",
+    subtitle: "해변 레스토랑에서 창가 자리를 부탁하고 메뉴 추천을 받는 순간",
+    scene: "Beachfront restaurant · sunset",
+    lines: [
+      { who: "Mia", en: "Hi, I don't have a reservation. Do you have a table for one?", ko: "안녕하세요, 예약은 안 했어요. 한 명 자리 있나요?" },
+      { who: "Host", en: "Let me check. We have a table inside, and one {{by the window}} just opened up.", ko: "확인해 볼게요. 안쪽 자리가 있고, 창가 자리 하나가 방금 났어요." },
+      { who: "Mia", en: "Oh, could I get the window table? I'd love to {{watch the sunset}}.", ko: "오, 창가 자리로 앉을 수 있을까요? 노을을 보고 싶어요." },
+      { who: "Host", en: "Of course, right this way. Your server will be with you in a moment.", ko: "그럼요, 이쪽으로 오세요. 담당 직원이 금방 올 거예요." },
+      { who: "Server", en: "Good evening! Can I start you off with something to drink?", ko: "안녕하세요! 마실 것부터 드릴까요?" },
+      { who: "Mia", en: "I'll have a fresh coconut, please. And what's good tonight?", ko: "생코코넛 하나 주세요. 오늘 뭐가 맛있어요?" },
+      { who: "Server", en: "The grilled sea bass is really popular, and the {{massaman curry}} is a local favorite.", ko: "그릴에 구운 농어가 정말 인기 있고, 마사만 커리는 현지인들이 좋아하는 메뉴예요." },
+      { who: "Mia", en: "That sounds perfect. I'll go with the massaman curry, {{on the mild side}}.", ko: "딱 좋네요. 마사만 커리로 할게요, 덜 맵게 해 주세요." },
+      { who: "Server", en: "Sure, I'll let the kitchen know. Anything on the side?", ko: "네, 주방에 전달할게요. 곁들임 드릴까요?" },
+      { who: "Mia", en: "Just a small salad, please. That's all for now — thanks!", ko: "작은 샐러드 하나만요. 지금은 그게 다예요, 고마워요!" }
+    ],
+    phrases: [
+      { en: "Do you have a table for one?", ko: "한 명 자리 있나요?", ex: "Hi, do you have a table for two by the window?", nu: "예약 없이 식당에 들어갔을 때 첫 문장. 숫자만 바꾸면 바로 써요." },
+      { en: "Could I get the window table?", ko: "창가 자리로 앉을 수 있을까요?", ex: "Could we get a table outside?", nu: "자리·메뉴·물건을 요청할 때 두루 쓰는 Could I get ~?. 여럿이면 Could we로 바꿔요." },
+      { en: "What's good tonight?", ko: "오늘 뭐가 맛있어요?", ex: "What's good here?", nu: "메뉴 추천을 부담 없이 받을 때 쓰는 말. What do you recommend?보다 가벼워요." }
+    ]
+  },
+  {
+    day: 9,
+    tag: "SOUVENIRS",
+    title: "Asking the price & getting it wrapped",
+    subtitle: "기념품 숍에서 가격을 확인하고 포장을 부탁하는 순간",
+    scene: "Souvenir shop · Krabi Town",
+    lines: [
+      { who: "Mia", en: "Excuse me, how much is this {{handmade soap}} set?", ko: "저기요, 이 핸드메이드 비누 세트 얼마예요?" },
+      { who: "Shopkeeper", en: "That one is 250 baht. It's made with coconut oil.", ko: "그거 250바트예요. 코코넛 오일로 만든 거예요." },
+      { who: "Mia", en: "It smells lovely. Is this the price for the whole set?", ko: "향이 정말 좋네요. 이 가격이 세트 전체 가격이 맞나요?" },
+      { who: "Shopkeeper", en: "Yes, all four bars and the little wooden box.", ko: "네, 비누 네 개와 작은 나무 상자까지요." },
+      { who: "Mia", en: "Great. Do you have these in smaller sizes too?", ko: "좋네요. 더 작은 사이즈도 있나요?" },
+      { who: "Shopkeeper", en: "Yes, the small ones are 120 baht each. They're good for gifts.", ko: "네, 작은 건 개당 120바트예요. 선물용으로 좋아요." },
+      { who: "Mia", en: "Then I'll take four small ones and one large set. Can you {{wrap them up}} for me?", ko: "그럼 작은 거 네 개랑 큰 세트 하나 할게요. 포장해 주실 수 있나요?" },
+      { who: "Shopkeeper", en: "Sure. Would you like them wrapped together or separately?", ko: "네. 같이 포장해 드릴까요, 따로따로 해 드릴까요?" },
+      { who: "Mia", en: "Separately, please — they're gifts. Could I also get a small bag?", ko: "따로따로요, 선물이거든요. 작은 봉투도 하나 주실 수 있나요?" },
+      { who: "Shopkeeper", en: "No problem. That's 730 baht in total.", ko: "그럼요. 다 해서 730바트예요." }
+    ],
+    phrases: [
+      { en: "How much is this handmade soap set?", ko: "이 핸드메이드 비누 세트 얼마예요?", ex: "Excuse me, how much is this one?", nu: "가격 물을 때 가장 기본. 여러 개면 How much are these?라고 해요." },
+      { en: "Is this the price for the whole set?", ko: "이 가격이 세트 전체 가격이 맞나요?", ex: "Is this the price for one or for the set?", nu: "for the whole set처럼 범위를 붙이면 '하나 가격인지 세트 전체인지' 실수 없이 확인할 수 있어요." },
+      { en: "Can you wrap them up for me?", ko: "포장해 주실 수 있나요?", ex: "Could you wrap it up as a gift?", nu: "wrap up은 포장하다. 선물용이면 as a gift를 붙여요." }
+    ]
+  },
+  {
+    day: 10,
+    tag: "CHECKOUT",
+    title: "Late checkout & the ride to the airport",
+    subtitle: "마지막 날, 레이트 체크아웃을 묻고 공항으로 가는 순간",
+    scene: "Resort front desk · last morning",
+    lines: [
+      { who: "Mia", en: "Hi, I'm checking out today. Room 204 — Mia Park.", ko: "안녕하세요, 오늘 체크아웃해요. 204호, 미아 박이에요." },
+      { who: "Receptionist", en: "Good morning! Let me pull up your booking. How was your stay?", ko: "안녕하세요! 예약 확인해 볼게요. 지내시기 어떠셨어요?" },
+      { who: "Mia", en: "It was lovely, thank you. My flight is at six, so could I ask about a {{late checkout}}?", ko: "정말 좋았어요, 고마워요. 비행기가 6시라서 레이트 체크아웃 문의드려도 될까요?" },
+      { who: "Receptionist", en: "We can give you until two for free. After that it's half a night's rate.", ko: "2시까지는 무료로 가능해요. 그 뒤에는 1박 요금의 절반이에요." },
+      { who: "Mia", en: "Two is plenty. Could you also arrange a {{shuttle to the airport}} for me?", ko: "2시면 충분해요. 공항 가는 셔틀도 잡아 주실 수 있나요?" },
+      { who: "Receptionist", en: "Of course. The shuttle leaves at three and takes about forty minutes.", ko: "그럼요. 셔틀은 3시에 출발해서 40분쯤 걸려요." },
+      { who: "Mia", en: "That sounds perfect. Can I keep my bags at the desk after I check out?", ko: "딱 좋네요. 체크아웃 후에도 짐을 데스크에 맡길 수 있나요?" },
+      { who: "Receptionist", en: "Yes, we'll hold them until it's time to leave. Here's your final bill.", ko: "네, 출발할 때까지 보관해 드릴게요. 최종 계산서 여기요." },
+      { who: "Mia", en: "Thank you. Can I {{pay the balance}} by card?", ko: "고마워요. 잔액은 카드로 낼 수 있나요?" },
+      { who: "Receptionist", en: "Yes, you can. Thank you for staying with us — we hope to see you again!", ko: "네, 가능해요. 저희와 함께해 주셔서 감사합니다, 또 뵙길 바라요!" }
+    ],
+    phrases: [
+      { en: "Could I ask about a late checkout?", ko: "레이트 체크아웃 문의드려도 될까요?", ex: "Sorry, could I ask about a late checkout on Sunday?", nu: "직원에게 부탁을 꺼낼 때 부드럽게 여는 말. Is late checkout available?로도 써요." },
+      { en: "Could you arrange a shuttle to the airport for me?", ko: "공항 가는 셔틀도 잡아 주실 수 있나요?", ex: "Could you arrange a taxi for six tomorrow morning?", nu: "arrange ~ for me는 호텔에 교통·예약을 부탁할 때 딱 좋은 표현이에요." },
+      { en: "Can I pay the balance by card?", ko: "잔액은 카드로 낼 수 있나요?", ex: "Can I pay the rest by card?", nu: "balance는 이미 일부 낸 뒤 남은 '잔액'. the rest로 바꿔 말해도 돼요." }
+    ]
+  }
+];
+
+(function () {
+  'use strict';
+
+  var KEY = 'krabi_storybook_10d_v1';
+  var TOTAL = STORIES.length;
+
+  /* ---------- 저장된 상태 ---------- */
+  var saved = loadState();
+
+  function loadState() {
+    var out = { done: {}, day: 1, loopAll: false, loopOne: false };
+    try {
+      var raw = localStorage.getItem(KEY);
+      var s = raw ? JSON.parse(raw) : null;
+      if (s && typeof s === 'object') {
+        if (s.done && typeof s.done === 'object') {
+          Object.keys(s.done).forEach(function (k) {
+            var n = parseInt(k, 10);
+            if (n >= 1 && n <= TOTAL && s.done[k]) out.done[n] = true;
+          });
+        }
+        var d = parseInt(s.day, 10);
+        if (d >= 1 && d <= TOTAL) out.day = d;
+        out.loopAll = !!s.loopAll;
+        out.loopOne = !!s.loopOne;
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        done: saved.done,
+        day: saved.day,
+        loopAll: saved.loopAll,
+        loopOne: saved.loopOne
+      }));
+    } catch (e) {}
+  }
+
+  /* ---------- DOM ---------- */
+  var badge = document.getElementById('badge');
+  var dayBar = document.getElementById('dayBar');
+  var cards = document.getElementById('cards');
+
+  var ICON = {
+    chipCheck: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>',
+    check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 8.4l2.9 2.9 6-6.4"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" stroke-width="1.7"/><path d="M3.5 12h17" stroke-width="1.7"/><path d="M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6s-1.2 6.2-3.5 8.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4z" stroke-width="1.7"/></svg>',
+    bookmark: '<svg class="ic ico-accent" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 4.4h10.8v15.2L12 15.7l-5.4 3.9z"/></svg>'
+  };
+
+  var PLAYER_BAR = '<div class="player-bar" role="group" aria-label="사운드 리모컨">\n      <button type="button" class="pbtn icon primary-ico" data-act="toggle" data-icon="play" data-playlabel="전체 듣기" data-pause="일시정지" data-resume="이어 듣기" aria-label="전체 듣기" title="전체 듣기">\n        <span class="ico-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5v14l11.5-7z" fill="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="ico-pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.2" y="5.2" width="2.9" height="13.6" rx="1.4" fill="currentColor" stroke="none"/><rect x="12.9" y="5.2" width="2.9" height="13.6" rx="1.4" fill="currentColor" stroke="none"/></svg></span>\n      </button>\n      <button type="button" class="pbtn icon" data-act="stop" aria-label="정지" title="정지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="2.8" fill="currentColor" stroke-width="1.2"/></svg></button>\n      <span class="p-sep" aria-hidden="true"></span>\n      <button type="button" class="pbtn icon" data-act="loop-all" aria-pressed="false" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3 20 6l-3 3"/><path d="M20 6H8.2A4.2 4.2 0 0 0 4 10.2v1.1"/><path d="M7 21 4 18l3-3"/><path d="M4 18h11.8a4.2 4.2 0 0 0 4.2-4.2v-1.1"/></svg></button>\n      <button type="button" class="pbtn icon" data-act="loop-one" aria-pressed="false" aria-label="문장 반복" title="문장 반복"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3 20 6l-3 3"/><path d="M20 6H8.2A4.2 4.2 0 0 0 4 10.2v1.4"/><path d="M7 21 4 18l3-3"/><path d="M4 18h11.8a4.2 4.2 0 0 0 4.2-4.2v-1.4"/><path d="M11 10.4l1.5-1v5.2" stroke-width="1.7"/></svg></button>\n    </div>';
+
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function plain(s) { return String(s == null ? '' : s).replace(/\{\{|\}\}/g, ''); }
+  function rich(el, str) {
+    var parts = String(str == null ? '' : str).split(/\{\{([^{}]+)\}\}/g);
+    for (var i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) {
+        if (parts[i]) el.appendChild(document.createTextNode(parts[i]));
+      } else {
+        var m = document.createElement('strong');
+        m.className = 'hl';
+        m.textContent = parts[i];
+        el.appendChild(m);
+      }
+    }
+  }
+
+  /* 영어 문장을 마침표·느낌표·물음표·쉼표 뒤 공백 기준으로 끊어 구간(.say-seg)으로 만든다. */
+  function splitSegs(str) {
+    var s = String(str == null ? '' : str).trim();
+    var out = [];
+    var cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      cur += ch;
+      if (ch === '.' || ch === '!' || ch === '?' || ch === ',') {
+        if (i + 1 < s.length && /\s/.test(s.charAt(i + 1))) {
+          out.push(cur.trim());
+          cur = '';
+          while (i + 1 < s.length && /\s/.test(s.charAt(i + 1))) i += 1;
+        }
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function wrapSegments(parent, raw) {
+    var parts = splitSegs(raw);
+    for (var i = 0; i < parts.length; i++) {
+      if (i > 0) parent.appendChild(document.createTextNode(' '));
+      var seg = document.createElement('span');
+      seg.className = 'say-seg';
+      seg.setAttribute('data-say', plain(parts[i]));
+      rich(seg, parts[i]);
+      parent.appendChild(seg);
+    }
+  }
+
+  /* ---------- DAY 칩 + 카드 만들기 ---------- */
+  STORIES.forEach(function (d) {
+    var chip = h('a', 'day-btn');
+    chip.setAttribute('href', '#day-' + d.day);
+    chip.setAttribute('data-day', d.day);
+    chip.setAttribute('aria-label', 'DAY ' + d.day + ', ' + d.title);
+    chip.setAttribute('title', d.title);
+    var ck = h('span', 'day-ck');
+    ck.innerHTML = ICON.chipCheck;
+    chip.appendChild(ck);
+    chip.appendChild(h('span', 'day-lbl', 'DAY ' + d.day));
+    chip.appendChild(h('span', 'day-date', d.tag));
+    dayBar.appendChild(chip);
+
+    var art = h('article', 'card');
+    art.id = 'day-' + d.day;
+    art.setAttribute('data-day', d.day);
+    art.setAttribute('data-scope', 'day');
+
+    var head = h('div', 'card-head');
+    head.appendChild(h('div', 'card-ch', 'DAY ' + d.day + ' · ' + d.tag));
+    head.appendChild(h('h2', 'card-title', d.title));
+    head.appendChild(h('div', 'sub card-sub', d.subtitle));
+    art.appendChild(head);
+
+    var barWrap = h('div', 'player-wrap');
+    barWrap.innerHTML = PLAYER_BAR;
+    art.appendChild(barWrap.firstElementChild);
+
+    var enBlock = h('div', 'en-block');
+    var sec = h('section', 'chat-section play-zone');
+    sec.setAttribute('data-scope', 'sec');
+    var secHead = h('div', 'sec-head');
+    secHead.appendChild(h('span', 'sec-title', '[' + d.scene + ']'));
+    sec.appendChild(secHead);
+    var story = h('div', 'story-text');
+    d.lines.forEach(function (ln) {
+      var line = h('div', 'line spk');
+      var spk = h('span', 'speaker say-seg');
+      spk.setAttribute('data-turn', '1');
+      spk.setAttribute('data-say', plain(ln.en));
+      spk.textContent = ln.who + ':';
+      line.appendChild(spk);
+      wrapSegments(line, ln.en);
+      story.appendChild(line);
+    });
+    sec.appendChild(story);
+    enBlock.appendChild(sec);
+    art.appendChild(enBlock);
+
+    var ko = h('details', 'ko-details');
+    var koSum = h('summary', 'ko-summary');
+    koSum.innerHTML = ICON.globe + '<span>해석 보기</span>';
+    ko.appendChild(koSum);
+    var koList = h('div', 'ko-list');
+    d.lines.forEach(function (ln) {
+      var p = h('p', 'ko-line spk');
+      p.appendChild(h('span', 'ko-who', ln.who + ':'));
+      p.appendChild(document.createTextNode(ln.ko));
+      koList.appendChild(p);
+    });
+    ko.appendChild(koList);
+    art.appendChild(ko);
+
+    var wd = h('details', 'words-details');
+    var wSum = h('summary', 'words-summary');
+    wSum.innerHTML = ICON.bookmark + '<span>오늘의 핵심 표현 · 단어</span>';
+    wd.appendChild(wSum);
+    var plist = h('div', 'phrase-list');
+    d.phrases.forEach(function (p) {
+      var ph = h('div', 'phrase-item phrase-card');
+      var en = h('div', 'phrase-en');
+      wrapSegments(en, p.en);
+      ph.appendChild(en);
+      ph.appendChild(h('div', 'phrase-ko', p.ko));
+      var meta = h('div', 'phrase-meta');
+      meta.appendChild(h('span', 'pchip', '예문'));
+      var exWrap = h('span', 'phrase-ex');
+      wrapSegments(exWrap, p.ex);
+      meta.appendChild(exWrap);
+      ph.appendChild(meta);
+      var nu = h('div', 'phrase-nu');
+      nu.appendChild(h('span', 'pchip', '뉘앙스'));
+      nu.appendChild(h('span', 'phrase-nu-txt', p.nu));
+      ph.appendChild(nu);
+      plist.appendChild(ph);
+    });
+    wd.appendChild(plist);
+    art.appendChild(wd);
+
+    var fin = h('div', 'finish');
+    var db = h('button', 'done-btn');
+    db.type = 'button';
+    db.setAttribute('data-day', d.day);
+    db.setAttribute('aria-pressed', 'false');
+    var di = h('span', 'done-ic');
+    di.innerHTML = ICON.check;
+    db.appendChild(di);
+    db.appendChild(h('span', 'done-lbl', '오늘 학습 완료'));
+    fin.appendChild(db);
+    art.appendChild(fin);
+
+    cards.appendChild(art);
+  });
+
+  /* ---------- 완료 / 배지 ---------- */
+  function countDone() {
+    var n = 0;
+    for (var k in saved.done) { if (saved.done[k]) n++; }
+    return n;
+  }
+  function syncDone() {
+    badge.textContent = countDone() + ' / ' + TOTAL + ' DAYS';
+    var chips = dayBar.querySelectorAll('.day-btn');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle('past', !!saved.done[+chips[i].getAttribute('data-day')]);
+    }
+    var btns = cards.querySelectorAll('.done-btn');
+    for (var j = 0; j < btns.length; j++) {
+      var on = !!saved.done[+btns[j].getAttribute('data-day')];
+      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[j].querySelector('.done-lbl').textContent = on ? '학습 완료' : '오늘 학습 완료';
+    }
+  }
+  function toggleDone(day) {
+    if (saved.done[day]) delete saved.done[day];
+    else saved.done[day] = true;
+    syncDone();
+    saveState();
+  }
+
+  /* ---------- DAY 전환 (페이지가 튀지 않게) ---------- */
+  var currentDay = 0;
+
+  function centerChip(day, smooth) {
+    var chip = dayBar.querySelector('.day-btn[data-day="' + day + '"]');
+    if (!chip) return;
+    var r = chip.getBoundingClientRect();
+    var br = dayBar.getBoundingClientRect();
+    var target = dayBar.scrollLeft + (r.left - br.left) - (dayBar.clientWidth - r.width) / 2;
+    var max = dayBar.scrollWidth - dayBar.clientWidth;
+    var left = Math.max(0, Math.min(target, max));
+    try {
+      if (smooth && 'scrollBehavior' in document.documentElement.style) {
+        dayBar.scrollTo({ left: left, behavior: 'smooth' });
+      } else {
+        dayBar.scrollLeft = left;
+      }
+    } catch (e) { dayBar.scrollLeft = left; }
+  }
+
+  function hashDay() {
+    var m = /^#day-(\d+)$/.exec(location.hash || '');
+    if (!m) return 0;
+    var n = parseInt(m[1], 10);
+    return (n >= 1 && n <= TOTAL) ? n : 0;
+  }
+
+  function selectDay(day, opts) {
+    opts = opts || {};
+    day = Math.max(1, Math.min(TOTAL, parseInt(day, 10) || 1));
+    if (!opts.force && day === currentDay) return;
+
+    var prev = cards.querySelector('.card.active');
+    var prevTop = prev ? prev.offsetTop : 0;
+
+    stopAll();
+
+    currentDay = day;
+    saved.day = day;
+
+    var cardEls = cards.querySelectorAll('.card');
+    for (var i = 0; i < cardEls.length; i++) {
+      cardEls[i].classList.toggle('active', +cardEls[i].getAttribute('data-day') === day);
+    }
+    var chipEls = dayBar.querySelectorAll('.day-btn');
+    for (var j = 0; j < chipEls.length; j++) {
+      var on = +chipEls[j].getAttribute('data-day') === day;
+      chipEls[j].classList.toggle('active', on);
+      if (on) chipEls[j].setAttribute('aria-current', 'true');
+      else chipEls[j].removeAttribute('aria-current');
+    }
+
+    var next = cards.querySelector('.card.active');
+    if (next && prev && !opts.initial) {
+      var diff = next.offsetTop - prevTop;
+      if (Math.abs(diff) > 0.5) window.scrollBy(0, diff);
+    }
+    centerChip(day, !opts.initial);
+    fitSpeakerColumns();
+    saveState();
+  }
+
+  /* ---------- 화자 이름 열 폭 맞춤 ---------- */
+  function inkWidth(el) {
+    var w = 0;
+    try {
+      if (document.createRange) {
+        var rng = document.createRange();
+        rng.selectNodeContents(el);
+        var r = rng.getBoundingClientRect();
+        if (r) w = (r.width !== undefined) ? r.width : (r.right - r.left);
+      }
+    } catch (e) { w = 0; }
+    if (!w) {
+      try {
+        var b = el.getBoundingClientRect();
+        if (b) w = (b.width !== undefined) ? b.width : (b.right - b.left);
+      } catch (e2) { w = 0; }
+    }
+    return w > 0 ? w : 0;
+  }
+
+  function fitCol(card, varName, sel) {
+    if (!card.style || !card.style.setProperty) return;
+    var els = card.querySelectorAll(sel);
+    var max = 0;
+    for (var i = 0; i < els.length; i++) {
+      var w = inkWidth(els[i]);
+      if (w > max) max = w;
+    }
+    if (max > 0) card.style.setProperty(varName, Math.ceil(max + 4) + 'px');
+  }
+
+  function fitSpeakerColumns() {
+    var all = document.querySelectorAll('[data-scope="day"]');
+    for (var i = 0; i < all.length; i++) {
+      var card = all[i];
+      var opened = [];
+      var dets = card.querySelectorAll('details');
+      for (var d = 0; d < dets.length; d++) {
+        try {
+          if (dets[d].open === false) { dets[d].open = true; opened.push(dets[d]); }
+        } catch (e) {}
+      }
+      fitCol(card, '--spk-w', '.line.spk > .speaker');
+      fitCol(card, '--ko-w', '.ko-line.spk > .ko-who');
+      for (var k = 0; k < opened.length; k++) {
+        try { opened[k].open = false; } catch (e) {}
+      }
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     음성 듣기 (Web Speech API)
+     · 화자 이름(.speaker) 탭 → 그 줄 전체를 읽고 줄 전체(.line.active) 그레이 강조
+     · 문장/구간(.say-seg) 탭 → 그 구간만 읽고 그 구간(.playing)만 연한 하늘색 강조
+     · 사운드 바 전체 듣기 → 지금 DAY 대화문을 줄 단위로 차례차례 읽기
+     ══════════════════════════════════════════════ */
+  var synth = window.speechSynthesis;
+  var SSU = window.SpeechSynthesisUtterance;
+  var canSpeak = !!(synth && SSU);
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+               (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+  var FEMALE = ["google us english", "aria", "jenny", "michelle", "samantha", "ava", "allison",
+    "susan", "karen", "victoria", "moira", "tessa", "serena", "fiona", "kate", "stephanie",
+    "zira", "hazel", "sonia", "libby", "emma", "catherine", "female"];
+  var MALE = ["daniel", "alex", "david", "mark", "fred", "guy", "ryan", "tom", "oliver",
+    "james", "george", "arthur", "rishi", "aaron", "male"];
+  var ORDER = ["google us english", "microsoft aria", "microsoft jenny", "microsoft michelle",
+    "samantha", "microsoft zira", "karen", "victoria", "moira", "tessa", "serena", "ava",
+    "allison", "susan", "emma", "sonia", "libby", "google uk english female"];
+
+  function lname(v) { return String((v && v.name) || "").toLowerCase(); }
+
+  function hasAny(n, list) {
+    for (var i = 0; i < list.length; i++) {
+      if (n.indexOf(list[i]) >= 0) return true;
+    }
+    return false;
+  }
+  function isFemale(v) { return hasAny(lname(v), FEMALE); }
+  function isMale(v) {
+    var n = lname(v);
+    if (n.indexOf("female") >= 0) return false;
+    return hasAny(n, MALE);
+  }
+  function scoreVoice(v) {
+    var n = lname(v);
+    var lang = String(v.lang || "").toLowerCase();
+    var s = 0;
+    if (lang.indexOf("en-us") === 0) s += 40;
+    else if (lang.indexOf("en-gb") === 0) s += 30;
+    else if (lang.indexOf("en") === 0) s += 20;
+    else return -1000;
+    if (isFemale(v)) s += 200;
+    if (isMale(v)) s -= 400;
+    for (var i = 0; i < ORDER.length; i++) {
+      if (n.indexOf(ORDER[i]) >= 0) { s += (ORDER.length - i) * 4; break; }
+    }
+    if (n.indexOf("natural") >= 0) s += 12;
+    if (n.indexOf("premium") >= 0 || n.indexOf("enhanced") >= 0) s += 8;
+    return s;
+  }
+
+  var voiceCache = null;
+  var voiceLocked = false;
+
+  function resolveVoice(force) {
+    if (!canSpeak || IS_IOS) return null;
+    if (voiceLocked && !force) return voiceCache;
+    var voices = [];
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+    if (!voices.length) return voiceCache;
+    var best = null;
+    var bestScore = -1000;
+    for (var i = 0; i < voices.length; i++) {
+      var sc = scoreVoice(voices[i]);
+      if (sc > bestScore) { bestScore = sc; best = voices[i]; }
+    }
+    if (best && bestScore > 0) { voiceCache = best; voiceLocked = true; }
+    return voiceCache;
+  }
+
+  if (canSpeak) {
+    resolveVoice();
+    try {
+      if (typeof synth.addEventListener === "function") {
+        synth.addEventListener("voiceschanged", function () { resolveVoice(true); });
+      }
+    } catch (e) {}
+    try { synth.onvoiceschanged = function () { resolveVoice(true); }; } catch (e) {}
+  }
+
+  /* 음성 목록이 준비된 뒤에 첫 재생을 시작한다. */
+  function whenVoiceReady(cb) {
+    if (!canSpeak || IS_IOS || resolveVoice()) { cb(); return; }
+    var done = false;
+    var tries = 0;
+    var timer = null;
+    function go() {
+      if (done) return;
+      done = true;
+      if (timer) clearInterval(timer);
+      cb();
+    }
+    timer = setInterval(function () {
+      tries += 1;
+      if (resolveVoice(true) || tries > 12) go();
+    }, 80);
+    setTimeout(go, 1200);
+  }
+
+  /* ---------- 재생 상태 ---------- */
+  var loopAll = !!saved.loopAll;   /* 전체 반복 */
+  var loopOne = !!saved.loopOne;   /* 문장 반복 */
+
+  var queue = [];
+  var qi = 0;
+  var playState = 'idle';          /* idle | playing | paused */
+  var owner = null;                /* 전체 듣기를 시작한 카드([data-scope="day"]) */
+  var session = 'none';            /* none | scope | single */
+  var currentItem = null;
+  var token = 0;                   /* 재생 세대 — 오래된 콜백을 버린다 */
+  var quietUntil = 0;              /* 이 시각까지는 speak하지 않는다 */
+  var uttKeep = [];                /* iOS: 발화 객체가 GC되면 onend가 오지 않는다 */
+  var live = null;
+
+  function nowMs() { return new Date().getTime(); }
+
+  function visible(el) {
+    return !!(el && el.getClientRects().length);
+  }
+
+  /* 아이템 모양
+     · kind 'line' : 화자 이름을 탭했거나 전체 듣기 중인 한 줄 → 줄 전체(.line.active) 그레이 강조
+     · kind 'seg'  : 문장/구간을 탭했을 때 → 그 구간(.playing)만 연한 하늘색 강조 */
+  function paintItem(item, on) {
+    if (!item) return;
+    if (item.kind === 'line') {
+      if (item.line) item.line.classList.toggle('active', !!on);
+    } else if (item.kind === 'seg') {
+      var s = item.segs && item.segs[0];
+      if (s) s.classList.toggle('playing', !!on);
+    }
+  }
+
+  function clearPaint() {
+    var ls = cards.querySelectorAll('.line.active');
+    for (var i = 0; i < ls.length; i++) ls[i].classList.remove('active');
+    var ps = cards.querySelectorAll('.say-seg.playing');
+    for (var j = 0; j < ps.length; j++) ps[j].classList.remove('playing');
+  }
+
+  /* 아이폰 사파리는 cancel() 직후 같은 틱에서 speak()를 부르면 발화를 삼킨다.
+     취소했을 때만 잠깐 쉬었다가 말한다. */
+  function hardCancel() {
+    var was = false;
+    if (canSpeak) {
+      try { was = !!(synth.speaking || synth.pending); } catch (e) { was = false; }
+    }
+    if (live) { live.fired = true; live = null; }
+    if (canSpeak) { try { synth.cancel(); } catch (e) {} }
+    quietUntil = was ? nowMs() + (IS_IOS ? 160 : 50) : 0;
+    return was;
+  }
+
+  function speak(text, done) {
+    if (playState !== 'playing') return;
+    var wait = quietUntil - nowMs();
+    if (wait > 0) {
+      var gated = token;
+      setTimeout(function () {
+        if (gated !== token || playState !== 'playing') return;
+        say(text, done);
+      }, wait);
+      return;
+    }
+    say(text, done);
+  }
+
+  function say(text, done) {
+    if (playState !== 'playing' || !canSpeak) return;
+    var utt = new SSU(text);
+    utt.lang = 'en-US';
+    utt.rate = 1;
+    utt.pitch = 1;
+    var v = IS_IOS ? null : resolveVoice();
+    if (v) utt.voice = v;
+
+    var rec = { utt: utt, text: text, startedAt: nowMs(), fired: false };
+    rec.fin = function () {
+      if (rec.fired) return;
+      rec.fired = true;
+      if (live === rec) live = null;
+      done();
+    };
+    utt.onend = rec.fin;
+    utt.onerror = rec.fin;
+    uttKeep.push(rec);
+    if (uttKeep.length > 8) uttKeep.shift();
+    live = rec;
+    try { synth.speak(utt); } catch (e) { rec.fin(); }
+  }
+
+  /* onend가 오지 않거나 엔진이 멈춘 경우를 0.5초마다 살핀다. */
+  function watchdog() {
+    if (playState !== 'playing' || !live) return;
+    var rec = live;
+    var elapsed = nowMs() - rec.startedAt;
+    if (elapsed < 1500) return;
+    var busy = false;
+    try { busy = !!(synth.speaking || synth.pending); } catch (e) { busy = false; }
+    var limit = 1800 + (rec.text.length * 95);
+    if (busy && elapsed < limit) return;
+    var fin = rec.fin;
+    live = null;
+    try { synth.cancel(); } catch (e) {}
+    quietUntil = 0;
+    fin();
+  }
+  if (canSpeak) setInterval(watchdog, 500);
+
+  /* 크롬은 15초가 넘는 대사를 중간에 끊는다. 긴 대사는 짧게 나눠 이어 읽는다. */
+  function chunkText(t) {
+    if (t.length <= 180) return [t];
+    var out = [];
+    var cur = "";
+    var words = t.split(" ");
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (cur && cur.length + w.length + 1 > 180) { out.push(cur); cur = w; }
+      else cur = cur ? cur + " " + w : w;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function playItem(item, i, my) {
+    var parts = chunkText(item.text);
+    var pi = 0;
+    function step() {
+      if (my !== token) return;
+      if (pi >= parts.length) { playFrom(i + 1); return; }
+      var p = parts[pi];
+      pi += 1;
+      speak(p, step);
+    }
+    step();
+  }
+
+  /* 전체 반복 / 문장 반복은 지금 켜져 있는 상태를 그때그때 본다. */
+  function looping() {
+    if (session === 'scope') return loopAll;
+    if (session === 'single') return loopOne;
+    return false;
+  }
+
+  function playFrom(i) {
+    if (!queue.length) { idleNow(); return; }
+    if (i < 0) i = 0;
+    if (i >= queue.length) {
+      if (looping()) i = 0;
+      else { idleNow(); return; }
+    }
+    qi = i;
+    token += 1;
+    var my = token;
+    var item = queue[i];
+    if (currentItem && currentItem !== item) paintItem(currentItem, false);
+    currentItem = item;
+    paintItem(currentItem, true);
+    playItem(item, i, my);
+  }
+
+  /* 전체 듣기 대상 — 지금 DAY 대화문(.play-zone)의 줄들을 차례대로 */
+  function collectScope(scope) {
+    var items = [];
+    var lines = scope.querySelectorAll('.play-zone .line');
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (!visible(ln)) continue;
+      var spk = ln.querySelector('.speaker.say-seg[data-say]');
+      var nodes = ln.querySelectorAll('.say-seg[data-say]');
+      var segs = [];
+      for (var j = 0; j < nodes.length; j++) {
+        if (nodes[j].hasAttribute('data-turn')) continue;
+        var st = (nodes[j].getAttribute('data-say') || '').trim();
+        if (!st || !visible(nodes[j])) continue;
+        segs.push(nodes[j]);
+      }
+      var text = spk ? (spk.getAttribute('data-say') || '').trim() : '';
+      if (!text) {
+        var buf = [];
+        for (var k = 0; k < segs.length; k++) buf.push((segs[k].getAttribute('data-say') || '').trim());
+        text = buf.join(' ');
+      }
+      if (!text) continue;
+      items.push({ kind: 'line', line: ln, segs: segs, text: text });
+    }
+    return items;
+  }
+
+  function startScope(scope) {
+    if (!canSpeak) return;
+    var items = collectScope(scope);
+    if (!items.length) return;
+    token += 1;
+    hardCancel();
+    paintItem(currentItem, false);
+    currentItem = null;
+    queue = items;
+    qi = 0;
+    owner = scope;
+    session = 'scope';
+    playState = 'playing';
+    syncUI();
+    var my = token;
+    whenVoiceReady(function () {
+      if (my !== token || playState !== 'playing') return;
+      playFrom(0);
+    });
+  }
+
+  function pausePlayback() {
+    if (playState !== 'playing') return;
+    token += 1;
+    hardCancel();
+    playState = 'paused';
+    syncUI();
+  }
+
+  function resumePlayback() {
+    if (playState !== 'paused' || !queue.length) return;
+    playState = 'playing';
+    syncUI();
+    var my = token;
+    whenVoiceReady(function () {
+      if (my !== token || playState !== 'playing') return;
+      playFrom(qi);
+    });
+  }
+
+  function idleNow() {
+    clearPaint();
+    currentItem = null;
+    queue = [];
+    qi = 0;
+    owner = null;
+    session = 'none';
+    playState = 'idle';
+    syncUI();
+  }
+
+  function stopAll() {
+    token += 1;
+    hardCancel();
+    idleNow();
+  }
+
+  /* 화자 이름(.speaker) 탭 — 그 줄 전체 읽기 + 줄 전체 그레이 강조(.line.active) */
+  function tapSpeaker(spk) {
+    var text = (spk.getAttribute('data-say') || '').trim();
+    if (!text || !canSpeak) return;
+    var line = spk.closest ? spk.closest('.line') : null;
+    var same = (session === 'single' && currentItem && currentItem.kind === 'line' &&
+                currentItem.source === 'speaker' && currentItem.line === line && playState !== 'idle');
+    stopAll();
+    if (same) return;
+    var item = { kind: 'line', source: 'speaker', line: line, segs: [], text: text };
+    queue = [item];
+    qi = 0;
+    owner = null;
+    session = 'single';
+    playState = 'playing';
+    token += 1;
+    var my = token;
+    currentItem = item;
+    paintItem(item, true);
+    syncUI();
+    whenVoiceReady(function () {
+      if (my !== token || playState !== 'playing') return;
+      playFrom(0);
+    });
+  }
+
+  /* 개별 문장/구간(.say-seg) 탭 — 그 구간만 읽기 + 그 구간만 연한 하늘색(.playing)
+     (줄 전체를 감싸는 .line 에는 .active 를 붙이지 않는다) */
+  function tapSeg(seg) {
+    var text = (seg.getAttribute('data-say') || '').trim();
+    if (!text || !canSpeak) return;
+    var same = (session === 'single' && currentItem && currentItem.kind === 'seg' &&
+                currentItem.segs[0] === seg && playState !== 'idle');
+    stopAll();
+    if (same) return;
+    var item = { kind: 'seg', line: null, segs: [seg], text: text };
+    queue = [item];
+    qi = 0;
+    owner = null;
+    session = 'single';
+    playState = 'playing';
+    token += 1;
+    var my = token;
+    currentItem = item;
+    paintItem(item, true);
+    syncUI();
+    whenVoiceReady(function () {
+      if (my !== token || playState !== 'playing') return;
+      playFrom(0);
+    });
+  }
+
+  function syncUI() {
+    var ctrls = document.querySelectorAll('[data-act]');
+    for (var i = 0; i < ctrls.length; i++) {
+      var act = ctrls[i].getAttribute('data-act');
+      if (act === 'loop-all') {
+        ctrls[i].classList.toggle('on', loopAll);
+        ctrls[i].setAttribute('aria-pressed', loopAll ? 'true' : 'false');
+      } else if (act === 'loop-one') {
+        ctrls[i].classList.toggle('on', loopOne);
+        ctrls[i].setAttribute('aria-pressed', loopOne ? 'true' : 'false');
+      }
+    }
+    var scopes = document.querySelectorAll('[data-scope="day"]');
+    for (var j = 0; j < scopes.length; j++) {
+      var scope = scopes[j];
+      var btn = scope.querySelector('[data-act="toggle"]');
+      if (!btn) continue;
+      var playing = (owner === scope && playState === 'playing');
+      var paused = (owner === scope && playState === 'paused');
+      btn.classList.toggle('on', playing || paused);
+      var txt = playing ? (btn.getAttribute('data-pause') || '일시정지')
+              : paused ? (btn.getAttribute('data-resume') || '이어 듣기')
+              : (btn.getAttribute('data-playlabel') || '전체 듣기');
+      btn.setAttribute('data-icon', playing ? 'pause' : 'play');
+      btn.setAttribute('aria-label', txt);
+      btn.setAttribute('title', txt);
+    }
+  }
+
+  function handleControl(ctrl) {
+    var act = ctrl.getAttribute('data-act');
+    if (!act) return;
+    if (act === 'loop-all') {
+      loopAll = !loopAll;
+      saved.loopAll = loopAll;
+      syncUI();
+      saveState();
+      return;
+    }
+    if (act === 'loop-one') {
+      loopOne = !loopOne;
+      saved.loopOne = loopOne;
+      syncUI();
+      saveState();
+      return;
+    }
+    var scope = ctrl.closest ? ctrl.closest('[data-scope="day"]') : null;
+    if (!scope) return;
+    if (act === 'stop') { stopAll(); return; }
+    if (act === 'toggle') {
+      var mine = (owner === scope);
+      if (mine && playState === 'playing') { pausePlayback(); return; }
+      if (mine && playState === 'paused') { resumePlayback(); return; }
+      startScope(scope);
+    }
+  }
+
+  /* ---------- 클릭 위임 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var ctrl = t.closest('[data-act]');
+    if (ctrl) { e.preventDefault(); handleControl(ctrl); return; }
+
+    var chip = t.closest('a.day-btn');
+    if (chip) {
+      e.preventDefault();
+      selectDay(+chip.getAttribute('data-day'));
+      return;
+    }
+
+    var doneBtn = t.closest('.done-btn');
+    if (doneBtn) { toggleDone(+doneBtn.getAttribute('data-day')); return; }
+
+    /* 화자 이름이 먼저 — 그 줄 전체 읽기 */
+    var spk = t.closest('.speaker');
+    if (spk) {
+      e.preventDefault();
+      e.stopPropagation();
+      tapSpeaker(spk);
+      return;
+    }
+
+    /* 그 밖의 문장/구간 — 그 구간만 읽기 (줄 전체 강조 금지) */
+    var seg = t.closest('.say-seg');
+    if (seg) {
+      e.preventDefault();
+      e.stopPropagation();
+      tapSeg(seg);
+      return;
+    }
+  }, false);
+
+  /* ---------- 시작 ---------- */
+  syncDone();
+  syncUI();
+  selectDay(hashDay() || saved.day, { initial: true, force: true });
+  centerChip(currentDay, false);
+  setTimeout(function () { centerChip(currentDay, false); }, 120);
+  fitSpeakerColumns();
+  try {
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { fitSpeakerColumns(); });
+    }
+  } catch (e) {}
+  window.addEventListener('resize', fitSpeakerColumns);
+  window.addEventListener('hashchange', function () {
+    var d = hashDay();
+    if (d) selectDay(d);
+  });
+  window.addEventListener('pagehide', function () { hardCancel(); });
+})();
+</script>
+</body>
+</html>
